@@ -1,4 +1,4 @@
-"""Build the Astral Age Sprint video from its eight still frames.
+"""Build the Astral Age Sprint video from its eight still frames (V2).
 
 Pure Python standard library plus ffmpeg (called as a subprocess).
 
@@ -11,6 +11,16 @@ What it does:
      1080x1920, 24 fps, 60-second MP4 (video.mp4) with a slow Ken
      Burns zoom on each 7.5-second scene, hard cuts between scenes,
      H.264 video (crf 20, preset slow) and AAC audio (128k).
+
+V2 changes vs V1 (the eight frames in assets/frames/ are new):
+  1. opening — close-up hooded traveller, glowing sigil, "ASTRAL AGE"
+  2. chrome sun + retro grid horizon, traveller silhouette
+  3. portal rings — traveller raises the orb to towering chrome rings
+  4. aurora citadel — crystal-spire city, green-teal aurora
+  5. orb close-up — gloved hand, chrome orb, igniting sigils
+  6. star sea — chrome skiff on a liquid starfield, twin moons
+  7. climax — newborn star blooming into a blazing golden portal
+  8. bookend — traveller on the chrome cliff, turned toward viewer
 
 Deterministic and re-runnable: running `python3 build_video.py`
 from the repo root regenerates video.mp4 (and audio.wav).
@@ -34,6 +44,21 @@ SCENE_SECONDS = 7.5
 FPS = 24
 WIDTH = 1080
 HEIGHT = 1920
+
+# V2 shot list (one scene per shot, in time order). Each scene's still
+# is a frame of a shot that plays for the full 7.5 s, not a flash:
+#   1. opening — close-up traveller, glowing sigil, "ASTRAL AGE"
+#   2. chrome sun + retro grid horizon, traveller silhouette
+#   3. portal rings — traveller raises the orb, gold light
+#   4. aurora citadel — crystal-spire city, green-teal aurora
+#   5. orb close-up — gloved hand, chrome orb, igniting sigils
+#   6. star sea — chrome skiff, liquid starfield, twin moons
+#   7. climax — newborn star blooming into a blazing golden portal
+#   8. bookend — traveller on the chrome cliff, turned toward viewer
+SCENE_NAMES = [
+    "opening", "chrome-sun", "portal-rings", "aurora-citadel",
+    "orb-closeup", "star-sea", "climax", "bookend",
+]
 
 # Chord progression, one chord per scene; the four chords repeat twice
 # to fill the 60-second runtime. Frequencies in Hz.
